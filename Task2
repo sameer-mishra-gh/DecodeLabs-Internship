@@ -1,0 +1,41 @@
+import time
+import random
+
+print("==================================================")
+print("        TASK 2: AMBIENT SENSOR SIMULATION        ")
+print("==================================================")
+
+log = open("sensor_logs.txt", "w")
+log.write("Step,Temperature_C,Humidity_Percent\n")
+log.close()
+
+temperature = 24.5  
+humidity = 50.0     
+step_counter = 1    
+
+print("Starting live data acquisition stream...")
+print("Press Ctrl+C to stop the simulation at any time.\n")
+
+while True:
+    t_fluctuation = random.uniform(-0.4, 0.4)
+    h_fluctuation = random.uniform(-0.9, 0.9)
+    
+    temperature = temperature + t_fluctuation
+    humidity = humidity + h_fluctuation
+    
+    temperature = round(temperature, 1)
+    humidity = round(humidity, 1)
+    
+    if temperature > 38.0 or temperature < 12.0:
+        temperature = 24.5
+    if humidity > 85.0 or humidity < 30.0:
+        humidity = 50.0
+
+    print(f"[DATA PACKET {step_counter:03d}] Temp: {temperature}°C | Humidity: {humidity}%")
+
+    log = open("sensor_logs.txt", "a")
+    log.write(f"{step_counter},{temperature},{humidity}\n")
+    log.close()
+
+    step_counter = step_counter + 1
+    time.sleep(2)
